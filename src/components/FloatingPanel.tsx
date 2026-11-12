@@ -40,7 +40,7 @@ function clampInto(o: Offset, r: DOMRect, pane: DOMRect): Offset {
 
 /** A panel floating over its positioned parent: draggable by its grip, collapsible into an edge tab. */
 export function FloatingPanel({ id, className, children, renderCollapsed }: Props) {
-  const key = `grubforge.panel.${id}`
+  const key = `grubeditor.panel.${id}`
   const [state, setState] = useState(() => load(key))
   const ref = useRef<HTMLDivElement>(null)
   const { offset, collapsed } = state
