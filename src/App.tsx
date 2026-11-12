@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { LayoutPane } from './components/LayoutPane'
+import { LayoutPane, type Selection } from './components/LayoutPane'
 import { RenderPane } from './components/RenderPane'
 import { TopBar } from './components/TopBar'
 import { dragBox } from './theme/geometry'
@@ -29,10 +29,10 @@ const setProp = (props: Record<string, Value>, key: string, value: Value | undef
 export default function App() {
   const [history, setHistory] = useState(() => initHistory(loadTheme()))
   const theme = history.present
-  const [selected, setSelected] = useState<number | null>(null)
+  const [selected, setSelected] = useState<Selection>(null)
   const [resolution, setResolution] = useState(RESOLUTIONS[0])
   const [showTxt, setShowTxt] = useState(false)
-  const current = selected === null ? undefined : theme.components[selected]
+  const current = typeof selected === 'number' ? theme.components[selected] : undefined
 
   useEffect(() => {
     try {
@@ -74,7 +74,7 @@ export default function App() {
       if (mod && key === 'z') setHistory(e.shiftKey ? redo : undo)
       else if (mod && key === 'y') setHistory(redo)
       else if (e.key === 'Escape') setSelected(null)
-      else if (selected === null || !current) return
+      else if (typeof selected !== 'number' || !current) return
       else if (mod && key === 'd') duplicate(selected)
       else if (e.key === 'Delete' || e.key === 'Backspace') remove(selected)
       else if (e.key.startsWith('Arrow')) {
@@ -103,14 +103,14 @@ export default function App() {
         <LayoutPane
           theme={theme}
           resolution={resolution}
-          selected={current ? selected : null}
+          selected={typeof selected === 'number' && !current ? null : selected}
           onSelect={setSelected}
           onAdd={add}
           onRemove={remove}
           onBoxChange={setBox}
           onPropChange={(i, key, value) => updateAt(i, c => ({ ...c, props: setProp(c.props, key, value) }), `prop:${i}:${key}`)}
           onGlobalChange={(key, value) => change(t => ({ ...t, global: setProp(t.global, key, value) }), `global:${key}`)}
-          onReset={() => (change(() => defaultTheme), setSelected(null))}
+          onReset={() => change(() => defaultTheme)}
         />
         <div className="flex items-center justify-center" aria-hidden>
           <span className="h-11 w-1 rounded-sm bg-[#3a3d41]" />
@@ -120,7 +120,7 @@ export default function App() {
       {showTxt && (
         <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/60" onClick={() => setShowTxt(false)}>
           <pre
-            className="max-h-[80vh] w-[560px] overflow-auto rounded-lg border border-line bg-panel p-4 font-mono text-[11px]"
+            className="max-h-[80vh] w-140 overflow-auto rounded-lg border border-line bg-panel p-4 font-mono text-xs"
             onClick={e => e.stopPropagation()}
           >
             {themeTxt}

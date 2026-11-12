@@ -20,6 +20,15 @@
   --color-accent: oklch(0.8 0.13 155);
   --color-accent-ink: #0b1a12;
   --color-guide: oklch(0.8 0.13 80);
+
+  /* Below Tailwind's text-xs, for wireframe tags and small labels. */
+  --text-3xs: 0.625rem;
+  --text-2xs: 0.6875rem;
+}
+
+/* All sizes are rem, so the whole UI scales with the window: 16px at ≤1280px wide, 20px at 2000px, 22px max. */
+html {
+  font-size: clamp(16px, 0.55vw + 9px, 22px);
 }
 
 html,
