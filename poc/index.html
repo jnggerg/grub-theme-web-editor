@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>GRUB Theme POC</title></head>
+<body>
+  <input type="file" id="bg" accept="image/*" aria-label="Background image">
+  <button id="rerun">Re-run</button> <span id="status"></span>
+  <!-- v86 screen adapter uses the first <div> for text mode and the first <canvas> for graphics -->
+  <div id="screen_container">
+    <div style="white-space: pre; font: 14px monospace; line-height: 14px"></div>
+    <canvas style="display: none"></canvas>
+  </div>
+  <p>
+    <label>grub.cfg<br><textarea id="cfg" rows="16" cols="70" spellcheck="false"></textarea></label>
+    <label>theme.txt<br><textarea id="theme" rows="16" cols="70" spellcheck="false"></textarea></label>
+  </p>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

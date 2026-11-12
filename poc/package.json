@@ -1,0 +1,23 @@
+{
+  "name": "grub-theme-creator",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "build:iso": "scripts/build-iso.sh",
+    "test": "node --experimental-strip-types src/tar.test.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.3.5"
+  },
+  "dependencies": {
+    "v86": "^0.5.472"
+  }
+}

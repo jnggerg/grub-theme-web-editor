@@ -1,0 +1,56 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`toThemeTxt > serialises the default theme 1`] = `
+"title-text: ""
+desktop-color: "#0d1012"
+message-font: "Noto Sans Regular 20"
+message-color: "#e9ecef"
+
++ label {
+  left = 28%
+  top = 18%
+  width = 44%
+  height = 7%
+  text = "Select an operating system"
+  font = "Noto Sans Bold 28"
+  color = "#e9ecef"
+  align = "center"
+}
+
++ boot_menu {
+  left = 30%
+  top = 30%
+  width = 40%
+  height = 36%
+  item_font = "Noto Sans Regular 20"
+  item_color = "#9aa0a6"
+  selected_item_font = "Noto Sans Regular 20"
+  selected_item_color = "#ffffff"
+  item_height = 44
+  item_spacing = 6
+}
+
++ progress_bar {
+  left = 36%
+  top = 76%
+  width = 28%
+  height = 2%
+  id = "__timeout__"
+  fg_color = "#5fd08f"
+  bg_color = "#24282c"
+  border_color = "#24282c"
+}
+
++ label {
+  left = 30%
+  top = 81%
+  width = 40%
+  height = 5%
+  id = "__timeout__"
+  text = "Booting in %d seconds"
+  font = "Noto Sans Regular 20"
+  color = "#7d848b"
+  align = "center"
+}
+"
+`;

@@ -1,0 +1,34 @@
+@import 'tailwindcss';
+
+/* Palette from design 2a (graphite). The editor is dark-only by design. */
+@theme {
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --color-app: #141516;
+  --color-bar: #18191b;
+  --color-panel: #1b1c1e;
+  --color-field: #111213;
+  --color-canvas: #111214;
+  --color-screen: #0d1012;
+  --color-line: #2a2c2f;
+  --color-line-strong: #4a4e53;
+  --color-chip: #2a2d30;
+  --color-ink: #e6e6e3;
+  --color-ink-soft: #c9cdd1;
+  --color-ink-muted: #8b8f94;
+  --color-accent: oklch(0.8 0.13 155);
+  --color-accent-ink: #0b1a12;
+  --color-guide: oklch(0.8 0.13 80);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-app font-sans text-xs text-ink antialiased;
+  color-scheme: dark;
+}
