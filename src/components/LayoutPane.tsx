@@ -99,7 +99,7 @@ export function LayoutPane(p: Props) {
     >
       <div className="absolute top-3 left-3.5 z-10 flex items-center gap-2.5 font-mono text-2xs text-ink-muted">
         <span className="tracking-[.06em] text-ink">LAYOUT</span>
-        <span>snap 0.25%</span>
+        <span>snap 1%</span>
         <button
           type="button"
           title="Zoom (Ctrl+wheel, Ctrl +/−) · click to fit (Ctrl+0)"
@@ -328,7 +328,7 @@ function Inspector({ title, subtitle, fields, values, onChange, box, onBoxChange
                     type="number"
                     min={0}
                     max={100}
-                    step={0.25}
+                    step={1}
                     value={box[k]}
                     onChange={e => !Number.isNaN(e.target.valueAsNumber) && onBoxChange({ ...box, [k]: e.target.valueAsNumber })}
                     className="w-full min-w-0 [appearance:textfield] bg-transparent text-right outline-none [&::-webkit-inner-spin-button]:appearance-none"

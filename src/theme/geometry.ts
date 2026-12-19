@@ -3,7 +3,7 @@ import type { Box } from './model'
 export type Handle = 'n' | 's' | 'e' | 'w' | 'ne' | 'nw' | 'se' | 'sw'
 export type DragMode = 'move' | Handle
 
-const STEP = 0.25 // snap grid, percent
+const STEP = 1 // snap grid, percent; GRUB only takes whole percents
 const snap = (v: number) => Math.round(v / STEP) * STEP
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v))
 

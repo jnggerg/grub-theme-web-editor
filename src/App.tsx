@@ -78,7 +78,7 @@ export default function App() {
       else if (mod && key === 'd') duplicate(selected)
       else if (e.key === 'Delete' || e.key === 'Backspace') remove(selected)
       else if (e.key.startsWith('Arrow')) {
-        const step = e.shiftKey ? 1 : 0.25
+        const step = e.shiftKey ? 5 : 1
         const dx = { ArrowLeft: -step, ArrowRight: step }[e.key] ?? 0
         const dy = { ArrowUp: -step, ArrowDown: step }[e.key] ?? 0
         setBox(selected, dragBox(current.box, 'move', dx, dy), `nudge:${selected}`)
