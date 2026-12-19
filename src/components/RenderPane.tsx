@@ -46,7 +46,7 @@ function useGrub(theme: Theme, res: Resolution, screen: React.RefObject<HTMLDivE
       } catch (err) {
         if (!cancelled) setError((err as Error).message)
       }
-    }, 600)
+    }, 1000)
     return () => {
       cancelled = true
       clearTimeout(timer)
