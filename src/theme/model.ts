@@ -31,7 +31,8 @@ export type Theme = {
   components: Component[]
 }
 
-const [FONT, BOLD] = FONTS
+const FONT = FONTS[0]
+const BOLD = FONTS[3]
 
 export const defaultTheme: Theme = {
   name: 'default',
