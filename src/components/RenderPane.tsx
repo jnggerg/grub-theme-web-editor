@@ -67,12 +67,19 @@ export function RenderPane({ theme, resolution, onResolution }: Props) {
       <div className="flex items-center gap-1.5 px-3.5 py-3">
         <span className="font-mono text-2xs font-medium tracking-[.06em]">RENDER</span>
         {mode && (
-          <span className={`ml-2 font-mono text-2xs ${mode === `${resolution.width}×${resolution.height}` ? 'text-ink-muted' : 'text-red-400'}`}>
+          <span
+            className={`ml-2 font-mono text-2xs ${mode === `${resolution.width}×${resolution.height}` ? 'text-ink-muted' : 'text-red-400'}`}
+          >
             GRUB {mode}
           </span>
         )}
         <div className="flex-1" />
-        <Segmented label="Resolution" options={RESOLUTIONS.map(r => ({ value: r, label: r.label }))} value={resolution} onChange={onResolution} />
+        <Segmented
+          label="Resolution"
+          options={RESOLUTIONS.map(r => ({ value: r, label: r.label }))}
+          value={resolution}
+          onChange={onResolution}
+        />
       </div>
       <div className="flex min-h-0 flex-1 items-center justify-center px-4.5 [container-type:size]">
         <div
@@ -99,7 +106,9 @@ export function RenderPane({ theme, resolution, onResolution }: Props) {
         <Key k="c" />
         <span className="ml-1">click render to drive it</span>
         <div className="flex-1" />
-        <button type="button" className="hover:text-ink" onClick={() => setReplay(n => n + 1)}>⟲ replay timeout</button>
+        <button type="button" className="hover:text-ink" onClick={() => setReplay(n => n + 1)}>
+          ⟲ replay timeout
+        </button>
       </div>
     </section>
   )

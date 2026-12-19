@@ -103,7 +103,13 @@ export function FloatingPanel({ id, className, children, renderCollapsed }: Prop
   if (collapsed) return renderCollapsed({ expand: e => (stop(e), setState(s => ({ ...s, collapsed: false }))), offset })
 
   return (
-    <div ref={ref} data-floating-panel className={`absolute z-10 ${className}`} style={{ transform: `translate(${offset.x}px, ${offset.y}px)` }} onClick={stop}>
+    <div
+      ref={ref}
+      data-floating-panel
+      className={`absolute z-10 ${className}`}
+      style={{ transform: `translate(${offset.x}px, ${offset.y}px)` }}
+      onClick={stop}
+    >
       {children({ grip, collapse: () => setState(s => ({ ...s, collapsed: true })) })}
     </div>
   )

@@ -136,7 +136,11 @@ export function LayoutPane(p: Props) {
             aria-orientation="vertical"
             className="flex flex-col gap-1 rounded-[10px] border border-line bg-panel p-1.5 font-mono shadow-[0_10px_30px_rgba(0,0,0,.45)]"
           >
-            <span {...grip} aria-hidden className={`${grip.className} flex h-4 items-center justify-center text-xs text-ink-muted hover:text-ink`}>
+            <span
+              {...grip}
+              aria-hidden
+              className={`${grip.className} flex h-4 items-center justify-center text-xs text-ink-muted hover:text-ink`}
+            >
               ⠿
             </span>
             {TOOLS.map(t => (
@@ -248,7 +252,15 @@ export function LayoutPane(p: Props) {
   )
 }
 
-function SelectedChrome({ c, resolution, onHandle }: { c: Component; resolution: Resolution; onHandle: (e: ReactPointerEvent, h: Handle) => void }) {
+function SelectedChrome({
+  c,
+  resolution,
+  onHandle,
+}: {
+  c: Component
+  resolution: Resolution
+  onHandle: (e: ReactPointerEvent, h: Handle) => void
+}) {
   const px = `${Math.round((c.box.width / 100) * resolution.width)}×${Math.round((c.box.height / 100) * resolution.height)}`
   return (
     <>
@@ -264,7 +276,12 @@ function SelectedChrome({ c, resolution, onHandle }: { c: Component; resolution:
         {c.type} · {px}
       </span>
       {HANDLES.map(({ h, cls }) => (
-        <span key={h} aria-hidden className={`absolute size-2.5 border-[1.5px] border-accent bg-white ${cls}`} onPointerDown={e => onHandle(e, h)} />
+        <span
+          key={h}
+          aria-hidden
+          className={`absolute size-2.5 border-[1.5px] border-accent bg-white ${cls}`}
+          onPointerDown={e => onHandle(e, h)}
+        />
       ))}
     </>
   )
@@ -343,7 +360,11 @@ function Inspector({ title, subtitle, fields, values, onChange, box, onBoxChange
             <summary className="cursor-pointer text-xs text-ink-muted">All properties</summary>
             <div className="mt-2 flex flex-col gap-2">{fields.filter(f => !f.basic).map(row)}</div>
           </details>
-          <button type="button" onClick={action.onClick} className="rounded-[5px] border border-[#3a2d2d] py-1.5 text-xs text-[#d9a3a3] hover:bg-[#3a2d2d]">
+          <button
+            type="button"
+            onClick={action.onClick}
+            className="rounded-[5px] border border-[#3a2d2d] py-1.5 text-xs text-[#d9a3a3] hover:bg-[#3a2d2d]"
+          >
             {action.label}
           </button>
         </div>
@@ -363,7 +384,13 @@ function FieldRow({ field, value, onChange }: { field: Field; value: Value | und
     const hex = typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value) ? value : '#000000'
     input = (
       <span className="flex w-40 items-center gap-1">
-        <input type="color" aria-label={key} value={hex} onChange={e => onChange(e.target.value)} className="h-6 w-8 cursor-pointer bg-transparent" />
+        <input
+          type="color"
+          aria-label={key}
+          value={hex}
+          onChange={e => onChange(e.target.value)}
+          className="h-6 w-8 cursor-pointer bg-transparent"
+        />
         <span className="flex-1 font-mono text-xs">{value === undefined ? '—' : String(value)}</span>
         {value !== undefined && (
           <button type="button" aria-label={`Clear ${key}`} onClick={() => onChange(undefined)} className="text-ink-muted hover:text-ink">

@@ -17,12 +17,12 @@ npm test            # tar writer self-check against system tar
 
 ISO build dependencies (`scripts/build-iso.sh` checks for them and tells you what's missing):
 
-| Need | Debian/Ubuntu | Fedora |
-|---|---|---|
+| Need            | Debian/Ubuntu | Fedora                                 |
+| --------------- | ------------- | -------------------------------------- |
 | `grub-mkrescue` | `grub-common` | `grub2-tools-extra` (`grub2-mkrescue`) |
-| i386-pc modules | `grub-pc-bin` | `grub2-pc-modules` |
-| ISO writer | `xorriso` | `xorriso` |
-| FAT tools | `mtools` | `mtools` |
+| i386-pc modules | `grub-pc-bin` | `grub2-pc-modules`                     |
+| ISO writer      | `xorriso`     | `xorriso`                              |
+| FAT tools       | `mtools`      | `mtools`                               |
 
 ## How it works
 
@@ -39,12 +39,14 @@ ISO build dependencies (`scripts/build-iso.sh` checks for them and tells you wha
 ```
 
 1. **The ISO is a stub.** `grub-iso/boot/grub/grub.cfg` only does:
+
    ```
    insmod biosdisk
    insmod tar
    set root=(hd0)
    configfile /grub.cfg
    ```
+
    `grub-mkrescue` puts every i386-pc module on the CD, and `$prefix` stays on the CD, so `insmod` anything works from the user config.
 
 2. **hd0 is a tar archive made in JS.** GRUB's `tar` module mounts a plain ustar archive as a read-only filesystem. That's the smallest thing GRUB can read as files without a filesystem library. `src/tar.ts` writes a flat archive: a 512-byte header plus the data for each file, then two zero blocks at the end.
@@ -66,20 +68,21 @@ ISO build dependencies (`scripts/build-iso.sh` checks for them and tells you wha
 
 ## Files
 
-| Path | What |
-|---|---|
-| `index.html` | file input, Re-run button, screen container, the two textareas |
-| `src/main.ts` | builds the disk, (re)starts the emulator, measures boot time |
-| `src/tar.ts` | flat ustar writer |
-| `src/tar.test.ts` | `npm test`, round-trips through system `tar` |
-| `src/default-grub.cfg`, `src/default-theme.txt` | starting config (bundled via Vite `?raw`) |
-| `grub-iso/boot/grub/grub.cfg` | the fixed ISO stub |
-| `scripts/build-iso.sh` | dependency check + `grub-mkrescue` → `public/grub.iso` |
-| `public/` | static files: `grub.iso`, `v86.wasm`, BIOS files, `fonts/*.pf2` |
+| Path                                            | What                                                            |
+| ----------------------------------------------- | --------------------------------------------------------------- |
+| `index.html`                                    | file input, Re-run button, screen container, the two textareas  |
+| `src/main.ts`                                   | builds the disk, (re)starts the emulator, measures boot time    |
+| `src/tar.ts`                                    | flat ustar writer                                               |
+| `src/tar.test.ts`                               | `npm test`, round-trips through system `tar`                    |
+| `src/default-grub.cfg`, `src/default-theme.txt` | starting config (bundled via Vite `?raw`)                       |
+| `grub-iso/boot/grub/grub.cfg`                   | the fixed ISO stub                                              |
+| `scripts/build-iso.sh`                          | dependency check + `grub-mkrescue` → `public/grub.iso`          |
+| `public/`                                       | static files: `grub.iso`, `v86.wasm`, BIOS files, `fonts/*.pf2` |
 
 ## Current state
 
 Working and verified in headless Firefox (system Firefox driven by puppeteer-core):
+
 - Themed menu renders: background, title font, `boot_menu`, timeout label.
 - Uploading an image sets it as the background.
 - Editing `theme.txt` / `grub.cfg` in the page and pressing Re-run applies the changes.

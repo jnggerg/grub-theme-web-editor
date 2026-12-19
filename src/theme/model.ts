@@ -79,7 +79,14 @@ const NEW: Record<NewType, { width: number; height: number; props: Record<string
   boot_menu: {
     width: 40,
     height: 36,
-    props: { item_font: FONT, item_color: '#cccccc', selected_item_font: FONT, selected_item_color: '#ffffff', item_height: 36, item_spacing: 4 },
+    props: {
+      item_font: FONT,
+      item_color: '#cccccc',
+      selected_item_font: FONT,
+      selected_item_color: '#ffffff',
+      item_height: 36,
+      item_spacing: 4,
+    },
   },
   label: { width: 30, height: 6, props: { text: 'Label', font: FONT, color: '#ffffff', align: 'center' } },
   progress_bar: { width: 30, height: 2, props: { id: '__timeout__', fg_color: '#5fd08f', bg_color: '#24282c', border_color: '#24282c' } },

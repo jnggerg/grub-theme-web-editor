@@ -27,9 +27,15 @@ export function TopBar({ name, onThemeTxt, mode, onMode }: Props) {
       <div className="flex-1" />
       <Segmented label="Window layout" options={WINDOW_MODES} value={mode} onChange={onMode} />
       <span className="mx-1 h-5 w-px bg-line" aria-hidden />
-      <button type="button" className={button}>Assets · 0</button>
-      <button type="button" className={button}>Import</button>
-      <button type="button" className={button} onClick={onThemeTxt}>theme.txt</button>
+      <button type="button" className={button}>
+        Assets · 0
+      </button>
+      <button type="button" className={button}>
+        Import
+      </button>
+      <button type="button" className={button} onClick={onThemeTxt}>
+        theme.txt
+      </button>
       <button type="button" className="rounded-md bg-accent px-3.5 py-1.5 text-xs font-semibold text-accent-ink hover:brightness-110">
         Export .zip
       </button>
