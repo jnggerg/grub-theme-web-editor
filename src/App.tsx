@@ -35,9 +35,21 @@ export default function App() {
   const [showTxt, setShowTxt] = useState(false)
   const [windowMode, setWindowMode] = useState<WindowMode>('split')
   const [fullPane, setFullPane] = useState<'editor' | 'grub'>('editor')
+  const [fade, setFade] = useState(false) // only the Editor/GRUB toggle animates; entering full view snaps
+  const setMode = (m: WindowMode) => {
+    setWindowMode(m)
+    setFullPane('editor')
+    setFade(false)
+  }
   const full = windowMode === 'full'
   // Panes stay mounted when hidden so the GRUB VM and editor view state survive the switch.
-  const show = (pane: typeof fullPane) => (!full || fullPane === pane ? 'contents' : 'hidden')
+  // In full view both share one cell and crossfade; `invisible` also takes the hidden one out of clicks and tab order.
+  const show = (pane: typeof fullPane) =>
+    `grid min-h-0 min-w-0 ${
+      full
+        ? `col-start-1 row-start-1 ${fade ? 'transition-[opacity,visibility] duration-150 motion-reduce:transition-none' : ''} ${fullPane === pane ? '' : 'invisible opacity-0'}`
+        : ''
+    }`
   const current = typeof selected === 'number' ? theme.components[selected] : undefined
 
   useEffect(() => {
@@ -104,9 +116,9 @@ export default function App() {
 
   return (
     <div className="flex h-full flex-col">
-      <TopBar name={theme.name} onThemeTxt={() => setShowTxt(s => !s)} mode={windowMode} onMode={setWindowMode} />
+      <TopBar name={theme.name} onThemeTxt={() => setShowTxt(s => !s)} mode={windowMode} onMode={setMode} />
       <main
-        className={`relative grid min-h-0 flex-1 p-3.5 ${full ? '' : 'grid-cols-[minmax(0,1fr)_14px_minmax(0,1fr)]'}`}
+        className={`relative grid min-h-0 flex-1 p-3.5 ${full ? 'grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)]' : 'grid-cols-[minmax(0,1fr)_14px_minmax(0,1fr)]'}`}
       >
         {full && (
           // Floats over the pane's top edge, centred, where neither pane header has content.
@@ -118,7 +130,10 @@ export default function App() {
                 { value: 'grub' as const, label: 'GRUB' },
               ]}
               value={fullPane}
-              onChange={setFullPane}
+              onChange={pane => {
+                setFullPane(pane)
+                setFade(true)
+              }}
             />
           </div>
         )}
