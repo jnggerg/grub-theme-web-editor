@@ -7,7 +7,7 @@ import { commit, initHistory, redo, undo } from './theme/history'
 import { defaultTheme, newComponent, RESOLUTIONS, type Box, type Component, type NewType, type Theme, type Value } from './theme/model'
 import { toThemeTxt } from './theme/toThemeTxt'
 
-const STORAGE_KEY = 'grubforge.theme'
+const STORAGE_KEY = 'grubeditor.theme'
 
 function loadTheme(): Theme {
   try {
@@ -115,7 +115,7 @@ export default function App() {
         <div className="flex items-center justify-center" aria-hidden>
           <span className="h-11 w-1 rounded-sm bg-[#3a3d41]" />
         </div>
-        <RenderPane resolution={resolution} onResolution={setResolution} />
+        <RenderPane theme={theme} resolution={resolution} onResolution={setResolution} />
       </main>
       {showTxt && (
         <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/60" onClick={() => setShowTxt(false)}>
