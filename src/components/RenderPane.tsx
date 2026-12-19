@@ -16,6 +16,7 @@ const fontsPromise = Promise.all(
 // Boots GRUB in v86 with the theme on hd0; reboots (debounced) whenever the theme or resolution changes.
 function useGrub(theme: Theme, res: Resolution, screen: React.RefObject<HTMLDivElement | null>, replay: number) {
   const [error, setError] = useState<string>()
+  const [mode, setMode] = useState<string>()
   const emulator = useRef<V86>(undefined)
   useEffect(() => {
     let cancelled = false
@@ -25,6 +26,7 @@ function useGrub(theme: Theme, res: Resolution, screen: React.RefObject<HTMLDivE
         await emulator.current?.destroy()
         if (cancelled || !screen.current) return
         setError(undefined)
+        setMode(undefined)
         const vm = new V86({
           wasm_path: '/v86.wasm',
           bios: { url: '/seabios.bin' },
@@ -37,6 +39,7 @@ function useGrub(theme: Theme, res: Resolution, screen: React.RefObject<HTMLDivE
           vga_memory_size: Math.max(8, Math.ceil((res.width * res.height * 4) / 2 ** 20)) * 2 ** 20,
           autostart: true,
         })
+        vm.add_listener('screen-set-size', ([w, h, bpp]: number[]) => bpp && setMode(`${w}×${h}`))
         vm.keyboard_set_enabled(false) // only while the screen has focus, so editor shortcuts keep working
         emulator.current = vm
       } catch (err) {
@@ -49,7 +52,7 @@ function useGrub(theme: Theme, res: Resolution, screen: React.RefObject<HTMLDivE
     }
   }, [theme, res, screen, replay])
   useEffect(() => () => void emulator.current?.destroy(), [])
-  return { error, setKeyboard: (on: boolean) => emulator.current?.keyboard_set_enabled(on) }
+  return { error, mode, setKeyboard: (on: boolean) => emulator.current?.keyboard_set_enabled(on) }
 }
 
 const Key = ({ k }: { k: string }) => <kbd className="rounded border border-line px-2 py-1 text-ink-soft">{k}</kbd>
@@ -57,12 +60,17 @@ const Key = ({ k }: { k: string }) => <kbd className="rounded border border-line
 export function RenderPane({ theme, resolution, onResolution }: Props) {
   const screen = useRef<HTMLDivElement>(null)
   const [replay, setReplay] = useState(0)
-  const { error, setKeyboard } = useGrub(theme, resolution, screen, replay)
+  const { error, mode, setKeyboard } = useGrub(theme, resolution, screen, replay)
   return (
     <section className="relative flex flex-col overflow-hidden rounded-lg border border-line bg-black" aria-label="Render">
       <div className="flex items-center gap-1.5 px-3.5 py-3">
         <span className="size-1.5 rounded-full bg-accent" />
         <span className="font-mono text-2xs font-medium tracking-[.06em]">RENDER</span>
+        {mode && (
+          <span className={`ml-2 font-mono text-2xs ${mode === `${resolution.width}×${resolution.height}` ? 'text-ink-muted' : 'text-red-400'}`}>
+            GRUB {mode}
+          </span>
+        )}
         <div className="flex-1" />
         <div className="flex gap-0.5 rounded-[5px] border border-line bg-field p-0.5 font-mono text-xs" role="group">
           {RESOLUTIONS.map(r => (
@@ -85,7 +93,7 @@ export function RenderPane({ theme, resolution, onResolution }: Props) {
           aria-label="GRUB preview, focus to send keys"
           onFocus={() => setKeyboard(true)}
           onBlur={() => setKeyboard(false)}
-          className="relative overflow-hidden bg-screen outline-accent focus:outline [&>canvas]:size-full"
+          className="relative overflow-hidden bg-screen outline-accent focus:outline [&>canvas]:size-full [&>canvas]:[image-rendering:auto]!"
           style={{
             aspectRatio: `${resolution.width} / ${resolution.height}`,
             width: `min(100cqw, 100cqh * ${resolution.width / resolution.height})`,

@@ -30,7 +30,7 @@ export default function App() {
   const [history, setHistory] = useState(() => initHistory(loadTheme()))
   const theme = history.present
   const [selected, setSelected] = useState<Selection>(null)
-  const [resolution, setResolution] = useState(RESOLUTIONS[0])
+  const [resolution, setResolution] = useState(RESOLUTIONS[1])
   const [showTxt, setShowTxt] = useState(false)
   const current = typeof selected === 'number' ? theme.components[selected] : undefined
 

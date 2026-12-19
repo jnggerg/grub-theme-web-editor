@@ -33,6 +33,10 @@ describe('tar', () => {
   })
 })
 
+it('every resolution is one v86 can show (card max 2560×1600)', () => {
+  for (const r of RESOLUTIONS) expect(r.width <= 2560 && r.height <= 1600, r.label).toBe(true)
+})
+
 describe('buildDisk', () => {
   const fonts = Object.fromEntries(FONT_FILES.map(f => [f, new TextEncoder().encode(`font ${f}`)]))
   const res = RESOLUTIONS[0]
