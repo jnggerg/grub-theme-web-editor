@@ -7,7 +7,9 @@ function str(s: string): string {
 }
 
 const value = (v: Value) => (typeof v === 'string' ? str(v) : String(v))
-const pct = (n: number) => `${+n.toFixed(2)}%`
+// GRUB parses percentages as integers: "12.5%" is a fatal "unrecognized number".
+// Boxes from before the 1% grid (or typed in) may still be fractional, so round here too.
+const pct = (n: number) => `${Math.round(n)}%`
 
 function component(c: Component, indent: string): string[] {
   const inner = indent + '  '

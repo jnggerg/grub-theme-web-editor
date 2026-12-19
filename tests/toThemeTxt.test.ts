@@ -17,7 +17,7 @@ describe('toThemeTxt', () => {
       components: [{ type: 'progress_bar', box, props: { id: '__timeout__', item_height: 44, show_text: false } }],
     })
     expect(txt).toBe(
-      '+ progress_bar {\n  left = 0%\n  top = 12.5%\n  width = 33.33%\n  height = 100%\n' +
+      '+ progress_bar {\n  left = 0%\n  top = 13%\n  width = 33%\n  height = 100%\n' +
         '  id = "__timeout__"\n  item_height = 44\n  show_text = false\n}\n',
     )
   })

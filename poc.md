@@ -1,5 +1,7 @@
 # GRUB Theme Creator (POC)
 
+> Historical notes from the proof of concept that lived in `poc/` (removed once the renderer moved into the app). `scripts/build-iso.sh` and `grub-iso/` now sit at the repo root (`npm run build:iso`); the other `poc/` paths below no longer exist.
+
 A web page that boots a real GRUB (BIOS / i386-pc build) inside the [v86](https://github.com/copy/v86) browser emulator and shows its themed boot menu. The theme (`grub.cfg`, `theme.txt`, background image, fonts) is built in browser memory. Editing it never touches the server.
 
 Stack: Vite + plain TypeScript, `v86` npm package (0.5.472). No framework.

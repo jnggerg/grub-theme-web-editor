@@ -1,6 +1,7 @@
 import { useRef, type PointerEvent as ReactPointerEvent } from 'react'
 import { FIELDS, GLOBAL_FIELDS, type Field } from '../theme/fields'
 import { FloatingPanel } from './FloatingPanel'
+import { useZoomPan } from './useZoomPan'
 import { dragBox, type DragMode, type Handle } from '../theme/geometry'
 import type { Box, Component, NewType, Resolution, Theme, Value } from '../theme/model'
 
@@ -59,6 +60,9 @@ const stop = (e: { stopPropagation: () => void }) => e.stopPropagation()
 export function LayoutPane(p: Props) {
   const { theme, resolution, selected } = p
   const screen = useRef<HTMLDivElement>(null)
+  const pane = useRef<HTMLElement>(null)
+  const stage = useRef<HTMLDivElement>(null)
+  const { view, reset, spaceHeld, paneHandlers } = useZoomPan(pane, stage)
   const sel = typeof selected === 'number' ? theme.components[selected] : undefined
 
   function startDrag(e: ReactPointerEvent, i: number, mode: DragMode) {
@@ -85,15 +89,26 @@ export function LayoutPane(p: Props) {
 
   return (
     <section
+      ref={pane}
       aria-label="Layout"
-      className="relative flex items-center justify-center overflow-hidden rounded-lg border border-line bg-canvas
+      className={`relative flex items-center justify-center overflow-hidden rounded-lg border border-line bg-canvas
         bg-[linear-gradient(rgba(255,255,255,.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.045)_1px,transparent_1px)]
-        bg-size-[24px_24px]"
+        bg-size-[24px_24px] ${spaceHeld ? 'cursor-grab [&_*]:cursor-grab!' : ''}`}
       onClick={() => p.onSelect(null)}
+      {...paneHandlers}
     >
-      <div className="absolute top-3 left-3.5 flex gap-2.5 font-mono text-2xs text-ink-muted">
+      <div className="absolute top-3 left-3.5 z-10 flex items-center gap-2.5 font-mono text-2xs text-ink-muted">
         <span className="tracking-[.06em] text-ink">LAYOUT</span>
-        <span>snap 0.25%</span>
+        <span>snap 1%</span>
+        <button
+          type="button"
+          title="Zoom (Ctrl+wheel, Ctrl +/−) · click to fit (Ctrl+0)"
+          aria-label={`Zoom ${Math.round(view.zoom * 100)}%, reset to fit`}
+          onClick={e => (stop(e), reset())}
+          className="rounded px-1.5 py-0.5 tabular-nums hover:bg-chip hover:text-ink"
+        >
+          {Math.round(view.zoom * 100)}%
+        </button>
       </div>
 
       <FloatingPanel
@@ -163,15 +178,19 @@ export function LayoutPane(p: Props) {
       </FloatingPanel>
 
       {/* Fills the pane between the rail and the edges; the screen keeps the resolution's aspect ratio. */}
-      <div className="absolute inset-0 pt-10 pr-6 pb-6 pl-19">
-        <div className="flex size-full items-center justify-center [container-type:size]">
+      <div className="absolute inset-0 cursor-grab pt-10 pr-6 pb-6 pl-19 active:cursor-grabbing">
+        <div ref={stage} className="flex size-full items-center justify-center [container-type:size]">
           <div
             ref={screen}
+            data-no-pan
             onClick={e => (stop(e), p.onSelect('theme'))}
-            className="relative touch-none border-[1.5px] border-line-strong select-none"
+            className="relative cursor-default touch-none border-[1.5px] border-line-strong select-none"
             style={{
               aspectRatio: `${resolution.width} / ${resolution.height}`,
-              width: `min(100cqw, 100cqh * ${resolution.width / resolution.height})`,
+              // Zoom resizes the box rather than CSS-scaling it, so handles and tags keep their size.
+              width: `calc(min(100cqw, 100cqh * ${resolution.width / resolution.height}) * ${view.zoom})`,
+              flex: 'none',
+              transform: `translate(${view.x}px, ${view.y}px)`,
               background: String(theme.global['desktop-color'] ?? '#000'),
             }}
           >
@@ -309,7 +328,7 @@ function Inspector({ title, subtitle, fields, values, onChange, box, onBoxChange
                     type="number"
                     min={0}
                     max={100}
-                    step={0.25}
+                    step={1}
                     value={box[k]}
                     onChange={e => !Number.isNaN(e.target.valueAsNumber) && onBoxChange({ ...box, [k]: e.target.valueAsNumber })}
                     className="w-full min-w-0 [appearance:textfield] bg-transparent text-right outline-none [&::-webkit-inner-spin-button]:appearance-none"

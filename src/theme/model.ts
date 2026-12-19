@@ -18,11 +18,11 @@ export type Component = Leaf | Container
 export type Resolution = { label: string; width: number; height: number }
 
 export const RESOLUTIONS: Resolution[] = [
+  { label: '720p', width: 1280, height: 720 },
   { label: '1080p', width: 1920, height: 1080 },
   { label: '1440p', width: 2560, height: 1440 },
-  { label: '4K', width: 3840, height: 2160 },
-  { label: '1366×768', width: 1366, height: 768 },
 ]
+// Only modes v86 can show: its card caps at 2560×1600 and GRUB can only pick modes in SeaVGABIOS's table.
 
 export type Theme = {
   name: string

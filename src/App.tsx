@@ -7,7 +7,7 @@ import { commit, initHistory, redo, undo } from './theme/history'
 import { defaultTheme, newComponent, RESOLUTIONS, type Box, type Component, type NewType, type Theme, type Value } from './theme/model'
 import { toThemeTxt } from './theme/toThemeTxt'
 
-const STORAGE_KEY = 'grubforge.theme'
+const STORAGE_KEY = 'grubeditor.theme'
 
 function loadTheme(): Theme {
   try {
@@ -30,7 +30,7 @@ export default function App() {
   const [history, setHistory] = useState(() => initHistory(loadTheme()))
   const theme = history.present
   const [selected, setSelected] = useState<Selection>(null)
-  const [resolution, setResolution] = useState(RESOLUTIONS[0])
+  const [resolution, setResolution] = useState(RESOLUTIONS[1])
   const [showTxt, setShowTxt] = useState(false)
   const current = typeof selected === 'number' ? theme.components[selected] : undefined
 
@@ -78,7 +78,7 @@ export default function App() {
       else if (mod && key === 'd') duplicate(selected)
       else if (e.key === 'Delete' || e.key === 'Backspace') remove(selected)
       else if (e.key.startsWith('Arrow')) {
-        const step = e.shiftKey ? 1 : 0.25
+        const step = e.shiftKey ? 5 : 1
         const dx = { ArrowLeft: -step, ArrowRight: step }[e.key] ?? 0
         const dy = { ArrowUp: -step, ArrowDown: step }[e.key] ?? 0
         setBox(selected, dragBox(current.box, 'move', dx, dy), `nudge:${selected}`)
@@ -115,7 +115,7 @@ export default function App() {
         <div className="flex items-center justify-center" aria-hidden>
           <span className="h-11 w-1 rounded-sm bg-[#3a3d41]" />
         </div>
-        <RenderPane resolution={resolution} onResolution={setResolution} />
+        <RenderPane theme={theme} resolution={resolution} onResolution={setResolution} />
       </main>
       {showTxt && (
         <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/60" onClick={() => setShowTxt(false)}>

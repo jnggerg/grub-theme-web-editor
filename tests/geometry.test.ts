@@ -4,7 +4,8 @@ import { dragBox } from '../src/theme/geometry'
 const b = { left: 10, top: 10, width: 20, height: 20 }
 
 describe('dragBox', () => {
-  it('moves and snaps to 0.25%', () => {
+  it('moves and snaps to 1%', () => {
+    expect(dragBox(b, 'move', 0.4, 0.6)).toEqual({ left: 10, top: 11, width: 20, height: 20 })
     expect(dragBox(b, 'move', 5.1, -2.9)).toEqual({ left: 15, top: 7, width: 20, height: 20 })
   })
 
@@ -21,8 +22,8 @@ describe('dragBox', () => {
   })
 
   it('never shrinks below one snap step or flips', () => {
-    expect(dragBox(b, 'w', 50, 0)).toEqual({ left: 29.75, top: 10, width: 0.25, height: 20 })
-    expect(dragBox(b, 'e', -50, 0)).toEqual({ left: 10, top: 10, width: 0.25, height: 20 })
+    expect(dragBox(b, 'w', 50, 0)).toEqual({ left: 29, top: 10, width: 1, height: 20 })
+    expect(dragBox(b, 'e', -50, 0)).toEqual({ left: 10, top: 10, width: 1, height: 20 })
   })
 
   it('ignores the axis a side handle does not control', () => {
