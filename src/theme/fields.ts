@@ -1,8 +1,16 @@
 import type { LeafType } from './model'
 
-// The prebuilt .pf2 fonts in poc/public/fonts.
+// The prebuilt .pf2 fonts in public/fonts (scripts/build-fonts.sh). GRUB fonts are fixed-size bitmaps,
+// so each size is its own file; sizes step ×1.5 per preview resolution.
 // shortcut: fixed font list; upgrade when fonts can be uploaded via the asset manager.
-export const FONTS = ['Noto Sans Regular 20', 'Noto Sans Bold 28']
+export const FONTS = [
+  'Noto Sans Regular 20',
+  'Noto Sans Regular 30',
+  'Noto Sans Regular 45',
+  'Noto Sans Bold 28',
+  'Noto Sans Bold 42',
+  'Noto Sans Bold 63',
+]
 
 export type Field = {
   key: string
@@ -15,7 +23,10 @@ export type Field = {
 const font = (key: string, basic = true): Field => ({ key, kind: 'select', options: FONTS, basic })
 const color = (key: string, basic = true): Field => ({ key, kind: 'color', basic })
 const num = (key: string, basic = false): Field => ({ key, kind: 'number', basic })
-const COMMON: Field[] = [{ key: 'id', kind: 'text' }, { key: 'visible', kind: 'bool' }]
+const COMMON: Field[] = [
+  { key: 'id', kind: 'text' },
+  { key: 'visible', kind: 'bool' },
+]
 
 // Property names checked against the strings in GRUB's gfxmenu.mod.
 // shortcut: properties that take images (pixmaps, bitmaps, desktop-image, terminal-box) are left out; add with the asset manager.

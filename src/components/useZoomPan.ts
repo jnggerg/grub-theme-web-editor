@@ -1,10 +1,18 @@
-import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type RefObject } from 'react'
+import {
+  useEffect,
+  useRef,
+  useState,
+  type MouseEvent as ReactMouseEvent,
+  type PointerEvent as ReactPointerEvent,
+  type RefObject,
+} from 'react'
 import { FIT, zoomAt } from '../viewport'
 
 const KEY_STEP = 1.25
 const inField = (t: EventTarget | null) => t instanceof Element && !!t.closest('input, select, textarea')
 /** Empty grid around the screen: not the screen, a panel or a control. */
-const onBackground = (t: EventTarget | null) => t instanceof Element && !t.closest('[data-no-pan], [data-floating-panel], button, input, select')
+const onBackground = (t: EventTarget | null) =>
+  t instanceof Element && !t.closest('[data-no-pan], [data-floating-panel], button, input, select')
 const DRAG_THRESHOLD = 3 // px; less than this is a click (deselect), not a pan
 
 /**

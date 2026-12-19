@@ -1,9 +1,10 @@
 import type { Resolution, Theme } from '../theme/model'
+import { FONTS } from '../theme/fields'
 import { toThemeTxt } from '../theme/toThemeTxt'
 import { tar } from './tar'
 
-/** The prebuilt fonts in public/fonts, matching FONTS in theme/fields. */
-export const FONT_FILES = ['noto_sans_20.pf2', 'noto_sans_28.pf2']
+/** public/fonts file for each of FONTS: "Noto Sans Bold 28" → noto_sans_bold_28.pf2. */
+export const FONT_FILES = FONTS.map(f => `${f.toLowerCase().replaceAll(' ', '_')}.pf2`)
 
 export function grubCfg(res: Resolution): string {
   return `insmod all_video

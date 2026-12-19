@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { LayoutPane, type Selection } from './components/LayoutPane'
 import { RenderPane } from './components/RenderPane'
-import { TopBar } from './components/TopBar'
+import { Segmented } from './components/Segmented'
+import { TopBar, type WindowMode } from './components/TopBar'
 import { dragBox } from './theme/geometry'
 import { commit, initHistory, redo, undo } from './theme/history'
 import { defaultTheme, newComponent, RESOLUTIONS, type Box, type Component, type NewType, type Theme, type Value } from './theme/model'
@@ -32,6 +33,23 @@ export default function App() {
   const [selected, setSelected] = useState<Selection>(null)
   const [resolution, setResolution] = useState(RESOLUTIONS[1])
   const [showTxt, setShowTxt] = useState(false)
+  const [windowMode, setWindowMode] = useState<WindowMode>('split')
+  const [fullPane, setFullPane] = useState<'editor' | 'grub'>('editor')
+  const [fade, setFade] = useState(false) // only the Editor/GRUB toggle animates; entering full view snaps
+  const setMode = (m: WindowMode) => {
+    setWindowMode(m)
+    setFullPane('editor')
+    setFade(false)
+  }
+  const full = windowMode === 'full'
+  // Panes stay mounted when hidden so the GRUB VM and editor view state survive the switch.
+  // In full view both share one cell and crossfade; `invisible` also takes the hidden one out of clicks and tab order.
+  const show = (pane: typeof fullPane) =>
+    `grid min-h-0 min-w-0 ${
+      full
+        ? `col-start-1 row-start-1 ${fade ? 'transition-[opacity,visibility] duration-150 motion-reduce:transition-none' : ''} ${fullPane === pane ? '' : 'invisible opacity-0'}`
+        : ''
+    }`
   const current = typeof selected === 'number' ? theme.components[selected] : undefined
 
   useEffect(() => {
@@ -98,24 +116,49 @@ export default function App() {
 
   return (
     <div className="flex h-full flex-col">
-      <TopBar name={theme.name} onThemeTxt={() => setShowTxt(s => !s)} />
-      <main className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_14px_minmax(0,1fr)] p-3.5">
-        <LayoutPane
-          theme={theme}
-          resolution={resolution}
-          selected={typeof selected === 'number' && !current ? null : selected}
-          onSelect={setSelected}
-          onAdd={add}
-          onRemove={remove}
-          onBoxChange={setBox}
-          onPropChange={(i, key, value) => updateAt(i, c => ({ ...c, props: setProp(c.props, key, value) }), `prop:${i}:${key}`)}
-          onGlobalChange={(key, value) => change(t => ({ ...t, global: setProp(t.global, key, value) }), `global:${key}`)}
-          onReset={() => change(() => defaultTheme)}
-        />
-        <div className="flex items-center justify-center" aria-hidden>
-          <span className="h-11 w-1 rounded-sm bg-[#3a3d41]" />
+      <TopBar name={theme.name} onThemeTxt={() => setShowTxt(s => !s)} mode={windowMode} onMode={setMode} />
+      <main
+        className={`relative grid min-h-0 flex-1 p-3.5 ${full ? 'grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)]' : 'grid-cols-[minmax(0,1fr)_14px_minmax(0,1fr)]'}`}
+      >
+        {full && (
+          // Floats over the pane's top edge, centred, where neither pane header has content.
+          <div className="absolute top-3.5 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2 rounded-md shadow-lg shadow-black/50">
+            <Segmented
+              label="Shown pane"
+              options={[
+                { value: 'editor' as const, label: 'Editor' },
+                { value: 'grub' as const, label: 'GRUB' },
+              ]}
+              value={fullPane}
+              onChange={pane => {
+                setFullPane(pane)
+                setFade(true)
+              }}
+            />
+          </div>
+        )}
+        <div className={show('editor')}>
+          <LayoutPane
+            theme={theme}
+            resolution={resolution}
+            selected={typeof selected === 'number' && !current ? null : selected}
+            onSelect={setSelected}
+            onAdd={add}
+            onRemove={remove}
+            onBoxChange={setBox}
+            onPropChange={(i, key, value) => updateAt(i, c => ({ ...c, props: setProp(c.props, key, value) }), `prop:${i}:${key}`)}
+            onGlobalChange={(key, value) => change(t => ({ ...t, global: setProp(t.global, key, value) }), `global:${key}`)}
+            onReset={() => change(() => defaultTheme)}
+          />
         </div>
-        <RenderPane theme={theme} resolution={resolution} onResolution={setResolution} />
+        {!full && (
+          <div className="flex items-center justify-center" aria-hidden>
+            <span className="h-11 w-1 rounded-sm bg-[#3a3d41]" />
+          </div>
+        )}
+        <div className={show('grub')}>
+          <RenderPane theme={theme} resolution={resolution} onResolution={setResolution} />
+        </div>
       </main>
       {showTxt && (
         <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/60" onClick={() => setShowTxt(false)}>

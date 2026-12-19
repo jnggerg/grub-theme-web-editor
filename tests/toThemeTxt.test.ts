@@ -7,8 +7,9 @@ const box = { left: 0, top: 12.5, width: 33.333, height: 100 }
 
 describe('toThemeTxt', () => {
   it('writes global properties as `key: value`', () => {
-    expect(toThemeTxt({ ...base, global: { 'title-text': 'Hi', 'desktop-color': '#000' } }))
-      .toBe('title-text: "Hi"\ndesktop-color: "#000"\n')
+    expect(toThemeTxt({ ...base, global: { 'title-text': 'Hi', 'desktop-color': '#000' } })).toBe(
+      'title-text: "Hi"\ndesktop-color: "#000"\n',
+    )
   })
 
   it('writes components with percent box, quoted strings, bare numbers and booleans', () => {

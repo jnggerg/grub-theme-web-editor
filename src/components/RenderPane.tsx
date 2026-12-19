@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { V86 } from 'v86'
+import { Segmented } from './Segmented'
 import { buildDisk, FONT_FILES } from '../render/disk'
 import { RESOLUTIONS, type Resolution, type Theme } from '../theme/model'
 
@@ -45,7 +46,7 @@ function useGrub(theme: Theme, res: Resolution, screen: React.RefObject<HTMLDivE
       } catch (err) {
         if (!cancelled) setError((err as Error).message)
       }
-    }, 600)
+    }, 1000)
     return () => {
       cancelled = true
       clearTimeout(timer)
@@ -64,27 +65,21 @@ export function RenderPane({ theme, resolution, onResolution }: Props) {
   return (
     <section className="relative flex flex-col overflow-hidden rounded-lg border border-line bg-black" aria-label="Render">
       <div className="flex items-center gap-1.5 px-3.5 py-3">
-        <span className="size-1.5 rounded-full bg-accent" />
         <span className="font-mono text-2xs font-medium tracking-[.06em]">RENDER</span>
         {mode && (
-          <span className={`ml-2 font-mono text-2xs ${mode === `${resolution.width}×${resolution.height}` ? 'text-ink-muted' : 'text-red-400'}`}>
+          <span
+            className={`ml-2 font-mono text-2xs ${mode === `${resolution.width}×${resolution.height}` ? 'text-ink-muted' : 'text-red-400'}`}
+          >
             GRUB {mode}
           </span>
         )}
         <div className="flex-1" />
-        <div className="flex gap-0.5 rounded-[5px] border border-line bg-field p-0.5 font-mono text-xs" role="group">
-          {RESOLUTIONS.map(r => (
-            <button
-              key={r.label}
-              type="button"
-              aria-pressed={r === resolution}
-              onClick={() => onResolution(r)}
-              className={`rounded-[3px] px-2.5 py-1 ${r === resolution ? 'bg-chip' : 'text-ink-muted hover:text-ink'}`}
-            >
-              {r.label}
-            </button>
-          ))}
-        </div>
+        <Segmented
+          label="Resolution"
+          options={RESOLUTIONS.map(r => ({ value: r, label: r.label }))}
+          value={resolution}
+          onChange={onResolution}
+        />
       </div>
       <div className="flex min-h-0 flex-1 items-center justify-center px-4.5 [container-type:size]">
         <div
@@ -111,7 +106,9 @@ export function RenderPane({ theme, resolution, onResolution }: Props) {
         <Key k="c" />
         <span className="ml-1">click render to drive it</span>
         <div className="flex-1" />
-        <button type="button" className="hover:text-ink" onClick={() => setReplay(n => n + 1)}>⟲ replay timeout</button>
+        <button type="button" className="hover:text-ink" onClick={() => setReplay(n => n + 1)}>
+          ⟲ replay timeout
+        </button>
       </div>
     </section>
   )

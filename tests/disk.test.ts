@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { buildDisk, FONT_FILES } from '../src/render/disk'
 import { tar } from '../src/render/tar'
+import { FONTS } from '../src/theme/fields'
 import { defaultTheme, RESOLUTIONS } from '../src/theme/model'
 import { toThemeTxt } from '../src/theme/toThemeTxt'
 
@@ -35,6 +36,14 @@ describe('tar', () => {
 
 it('every resolution is one v86 can show (card max 2560×1600)', () => {
   for (const r of RESOLUTIONS) expect(r.width <= 2560 && r.height <= 1600, r.label).toBe(true)
+})
+
+it('every font in FONTS has a pf2 in public/fonts that GRUB knows by that name', () => {
+  expect(FONT_FILES).toHaveLength(FONTS.length)
+  FONTS.forEach((name, i) => {
+    const pf2 = readFileSync(join('public/fonts', FONT_FILES[i]), 'latin1')
+    expect(pf2, FONT_FILES[i]).toContain(`NAME\0\0\0${String.fromCharCode(name.length + 1)}${name}\0`)
+  })
 })
 
 describe('buildDisk', () => {

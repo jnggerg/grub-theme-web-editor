@@ -9,9 +9,13 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run --dir tests",
-    "build:iso": "scripts/build-iso.sh"
+    "build:iso": "scripts/build-iso.sh",
+    "build:fonts": "scripts/build-fonts.sh",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
+    "prettier": "^3.10.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "v86": "^0.5.472"
